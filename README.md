@@ -1,6 +1,16 @@
 # AI Code Safety & Reliability Lab
 
-> **AI can write code. Can you trust it?**
+> **Generate with AI. Verify with Confidence.**
+>
+> *AI can write code. Can you trust it?*
+
+## Live Interactive Presentation
+
+**[Open Live Presentation →](https://venkatsurya555.github.io/hacksprint2027/)**
+
+*(Deployed automatically via GitHub Pages from `main`. No sign-in or API keys required.)*
+
+---
 
 An interactive national-level hackathon presentation prototype for an intelligent pre-merge verification platform that evaluates AI-generated code changes before they reach production.
 
@@ -12,7 +22,7 @@ An interactive national-level hackathon presentation prototype for an intelligen
 
 ## Tech Stack
 
-- Next.js (App Router, Turbopack)
+- Next.js (App Router, Static Export, Turbopack)
 - TypeScript
 - Tailwind CSS v4
 - Framer Motion
@@ -27,9 +37,14 @@ npm install
 npm run dev
 ```
 
-Or run the production build:
+Or build the static site:
 
 ```bash
 npm run build
-npm run start
+```
+
+To test the exact GitHub Pages subpath build:
+
+```bash
+GITHUB_PAGES=true npm run build
 ```
