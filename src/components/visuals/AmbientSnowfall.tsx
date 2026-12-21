@@ -2,27 +2,38 @@
 
 import React, { useEffect, useRef } from "react";
 
-interface Snowflake {
+interface Star {
   x: number;
   y: number;
   r: number;
-  speedY: number;
-  windX: number;
-  driftAmp: number;
-  driftFreq: number;
-  phase: number;
-  opacity: number;
+  vx: number;
+  vy: number;
+  baseOpacity: number;
   twinkleSpeed: number;
+  phase: number;
   rotation: number;
   spinSpeed: number;
-  isCrystal: boolean;
+  isSparkle: boolean;
+  isGold: boolean;
+}
+
+interface ShootingStar {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  length: number;
+  life: number;
+  maxLife: number;
+  isGold: boolean;
 }
 
 /**
- * Lively, serene layered snowfall in Pure White (#F5F3EF) over the
- * Midnight Black moving background: soft depth-of-field bokeh flakes plus a few
- * delicate rotating 6-point crystal flakes. Keeps pointer-events: none so
- * text selection, scrolling, graphs, and buttons stay completely unobstructed.
+ * Serene, cinematic animated starfield rendered strictly in Pure White (#F5F3EF)
+ * and Vibrant Golden Yellow (#FFC900) over the Midnight Black (#08090B) moving
+ * background. Includes twinkling pinpoint stars, delicate 4-point sparkle stars,
+ * and occasional subtle shooting stars. Keeps pointer-events: none so content,
+ * graphs, scrolling, and buttons stay completely unobstructed.
  */
 export function AmbientSnowfall() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -43,62 +54,102 @@ export function AmbientSnowfall() {
     let animId = 0;
     let lastTime = performance.now();
     let elapsed = 0;
+    let nextShootTime = 2.8 + Math.random() * 2.5;
     let isRunning = !document.hidden;
 
-    const createFlakes = (w: number, h: number): Snowflake[] => {
-      const count = Math.max(48, Math.min(115, Math.floor(w / 14)));
+    const createStars = (w: number, h: number): Star[] => {
+      const count = Math.max(58, Math.min(130, Math.floor((w * h) / 11500)));
       return Array.from({ length: count }, (_, idx) => {
-        const depth = Math.random(); // 0 = distant, 1 = foreground
-        const isCrystal = depth > 0.78 && idx % 3 === 0;
+        const depth = Math.random();
+        const isSparkle = depth > 0.78 && idx % 2 === 0;
+        const isGold = idx % 5 === 0;
         return {
           x: Math.random() * w,
           y: Math.random() * h,
-          r: isCrystal ? 4.2 + Math.random() * 2.6 : 1.0 + depth * 3.1,
-          speedY: 20 + depth * 40, // lively yet graceful fall (px/s)
-          windX: 6 + depth * 12, // gentle diagonal breeze
-          driftAmp: 12 + depth * 28,
-          driftFreq: 0.45 + Math.random() * 0.65,
+          r: isSparkle ? 3.8 + Math.random() * 3.0 : 0.7 + depth * 1.9,
+          vx: -(2.5 + depth * 6.5), // slow cosmic drift leftward
+          vy: 1.5 + depth * 4.5, // gentle downward drift
+          baseOpacity: isSparkle
+            ? 0.34 + Math.random() * 0.34
+            : 0.18 + depth * 0.48,
+          twinkleSpeed: 1.1 + Math.random() * 2.4,
           phase: Math.random() * Math.PI * 2,
-          opacity: isCrystal ? 0.28 + Math.random() * 0.24 : 0.16 + depth * 0.36,
-          twinkleSpeed: 1.0 + Math.random() * 1.8,
-          rotation: Math.random() * Math.PI * 2,
-          spinSpeed: (Math.random() - 0.5) * 0.85,
-          isCrystal,
+          rotation: Math.random() * Math.PI,
+          spinSpeed: (Math.random() - 0.5) * 0.35,
+          isSparkle,
+          isGold,
         };
       });
     };
 
-    const drawCrystal = (
+    let stars = createStars(width, height);
+    let shootingStars: ShootingStar[] = [];
+
+    const spawnShootingStar = () => {
+      const fromTop = Math.random() > 0.35;
+      const startX = fromTop ? width * (0.25 + Math.random() * 0.75) : width + 20;
+      const startY = fromTop ? -10 : height * (Math.random() * 0.5);
+      const speed = 420 + Math.random() * 260;
+      const angle = (140 + Math.random() * 18) * (Math.PI / 180); // diagonal down-left
+      shootingStars.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        length: 85 + Math.random() * 75,
+        life: 0,
+        maxLife: 0.75 + Math.random() * 0.45,
+        isGold: Math.random() > 0.45,
+      });
+    };
+
+    const drawSparkleStar = (
       context: CanvasRenderingContext2D,
       radius: number,
+      rgb: string,
       alpha: number
     ) => {
-      context.strokeStyle = `rgba(245, 243, 239, ${alpha.toFixed(3)})`;
-      context.lineWidth = 0.85;
-      context.lineCap = "round";
+      const inner = radius * 0.22;
       context.beginPath();
-      for (let arm = 0; arm < 3; arm += 1) {
-        const angle = (arm * Math.PI) / 3;
-        const dx = Math.cos(angle) * radius;
-        const dy = Math.sin(angle) * radius;
-        context.moveTo(-dx, -dy);
-        context.lineTo(dx, dy);
-
-        // Delicate side ticks on each arm
-        const tickDist = radius * 0.58;
-        const tickLen = radius * 0.26;
-        for (const dir of [-1, 1]) {
-          const bx = Math.cos(angle) * tickDist * dir;
-          const by = Math.sin(angle) * tickDist * dir;
-          const a1 = angle + Math.PI / 4;
-          const a2 = angle - Math.PI / 4;
-          context.moveTo(bx, by);
-          context.lineTo(bx + Math.cos(a1) * tickLen * dir, by + Math.sin(a1) * tickLen * dir);
-          context.moveTo(bx, by);
-          context.lineTo(bx + Math.cos(a2) * tickLen * dir, by + Math.sin(a2) * tickLen * dir);
-        }
+      for (let i = 0; i < 4; i += 1) {
+        const outerAngle = (i * Math.PI) / 2;
+        const innerAngle = outerAngle + Math.PI / 4;
+        const ox = Math.cos(outerAngle) * radius;
+        const oy = Math.sin(outerAngle) * radius;
+        const ix = Math.cos(innerAngle) * inner;
+        const iy = Math.sin(innerAngle) * inner;
+        if (i === 0) context.moveTo(ox, oy);
+        else context.lineTo(ox, oy);
+        context.lineTo(ix, iy);
       }
-      context.stroke();
+      context.closePath();
+
+      // Soft radial core glow
+      const glow = context.createRadialGradient(0, 0, 0, 0, 0, radius * 1.45);
+      glow.addColorStop(0, `rgba(${rgb}, ${(alpha * 0.75).toFixed(3)})`);
+      glow.addColorStop(0.45, `rgba(${rgb}, ${(alpha * 0.22).toFixed(3)})`);
+      glow.addColorStop(1, `rgba(${rgb}, 0)`);
+      context.fillStyle = glow;
+      context.beginPath();
+      context.arc(0, 0, radius * 1.45, 0, Math.PI * 2);
+      context.fill();
+
+      // Crisp 4-point star polygon
+      context.beginPath();
+      for (let i = 0; i < 4; i += 1) {
+        const outerAngle = (i * Math.PI) / 2;
+        const innerAngle = outerAngle + Math.PI / 4;
+        const ox = Math.cos(outerAngle) * radius;
+        const oy = Math.sin(outerAngle) * radius;
+        const ix = Math.cos(innerAngle) * inner;
+        const iy = Math.sin(innerAngle) * inner;
+        if (i === 0) context.moveTo(ox, oy);
+        else context.lineTo(ox, oy);
+        context.lineTo(ix, iy);
+      }
+      context.closePath();
+      context.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+      context.fill();
     };
 
     const resize = () => {
@@ -113,7 +164,7 @@ export function AmbientSnowfall() {
     };
 
     resize();
-    let flakes = createFlakes(width, height);
+    stars = createStars(width, height);
 
     const draw = (now: number) => {
       if (!isRunning) return;
@@ -123,47 +174,84 @@ export function AmbientSnowfall() {
 
       ctx.clearRect(0, 0, width, height);
 
-      for (let i = 0; i < flakes.length; i += 1) {
-        const f = flakes[i];
-        f.y += f.speedY * dt;
-        f.x += f.windX * dt;
-        f.rotation += f.spinSpeed * dt;
+      // Drifting & twinkling stars
+      for (let i = 0; i < stars.length; i += 1) {
+        const s = stars[i];
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.rotation += s.spinSpeed * dt;
 
-        const swayX = Math.sin(elapsed * f.driftFreq + f.phase) * f.driftAmp;
-        const drawX = ((f.x + swayX) % (width + 24) + (width + 24)) % (width + 24) - 12;
+        if (s.x < -16) s.x = width + 16;
+        if (s.y > height + 16) s.y = -16;
 
-        if (f.y > height + 14) {
-          f.y = -12;
-          f.x = Math.random() * width;
-        }
+        const twinkle = 0.55 + Math.sin(elapsed * s.twinkleSpeed + s.phase) * 0.45;
+        const alpha = s.baseOpacity * twinkle;
+        const rgb = s.isGold ? "255, 201, 0" : "245, 243, 239";
 
-        const twinkle = 0.78 + Math.sin(elapsed * f.twinkleSpeed + f.phase) * 0.22;
-        const alpha = f.opacity * twinkle;
-
-        if (f.isCrystal) {
+        if (s.isSparkle) {
           ctx.save();
-          ctx.translate(drawX, f.y);
-          ctx.rotate(f.rotation);
-          drawCrystal(ctx, f.r, alpha);
+          ctx.translate(s.x, s.y);
+          ctx.rotate(s.rotation);
+          drawSparkleStar(ctx, s.r * (0.85 + twinkle * 0.25), rgb, alpha);
           ctx.restore();
         } else {
-          // Soft bokeh glow halo for larger foreground flakes
-          if (f.r > 2.4) {
-            const grad = ctx.createRadialGradient(drawX, f.y, 0, drawX, f.y, f.r * 2.1);
-            grad.addColorStop(0, `rgba(245, 243, 239, ${(alpha * 0.9).toFixed(3)})`);
-            grad.addColorStop(0.5, `rgba(245, 243, 239, ${(alpha * 0.3).toFixed(3)})`);
-            grad.addColorStop(1, "rgba(245, 243, 239, 0)");
+          if (s.r > 1.7) {
+            const halo = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 2.5);
+            halo.addColorStop(0, `rgba(${rgb}, ${(alpha * 0.85).toFixed(3)})`);
+            halo.addColorStop(0.5, `rgba(${rgb}, ${(alpha * 0.2).toFixed(3)})`);
+            halo.addColorStop(1, `rgba(${rgb}, 0)`);
             ctx.beginPath();
-            ctx.arc(drawX, f.y, f.r * 2.1, 0, Math.PI * 2);
-            ctx.fillStyle = grad;
+            ctx.arc(s.x, s.y, s.r * 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = halo;
             ctx.fill();
           }
 
           ctx.beginPath();
-          ctx.arc(drawX, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(245, 243, 239, ${alpha.toFixed(3)})`;
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
           ctx.fill();
         }
+      }
+
+      // Occasional delicate shooting stars
+      if (elapsed >= nextShootTime) {
+        spawnShootingStar();
+        nextShootTime = elapsed + 3.2 + Math.random() * 4.2;
+      }
+
+      shootingStars = shootingStars.filter((st) => st.life < st.maxLife);
+      for (let i = 0; i < shootingStars.length; i += 1) {
+        const st = shootingStars[i];
+        st.life += dt;
+        st.x += st.vx * dt;
+        st.y += st.vy * dt;
+
+        const progress = st.life / st.maxLife;
+        const fade = Math.sin(progress * Math.PI); // smooth fade in & out
+        const alpha = fade * 0.72;
+        const speedMag = Math.hypot(st.vx, st.vy) || 1;
+        const tailX = st.x - (st.vx / speedMag) * st.length;
+        const tailY = st.y - (st.vy / speedMag) * st.length;
+        const rgb = st.isGold ? "255, 201, 0" : "245, 243, 239";
+
+        const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+        grad.addColorStop(0, `rgba(${rgb}, ${alpha.toFixed(3)})`);
+        grad.addColorStop(0.35, `rgba(${rgb}, ${(alpha * 0.38).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${rgb}, 0)`);
+
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        // Crisp head glint
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+        ctx.fill();
       }
 
       animId = window.requestAnimationFrame(draw);
@@ -181,10 +269,11 @@ export function AmbientSnowfall() {
     };
 
     const handleResize = () => {
-      const prevWidth = width;
+      const prevW = width;
+      const prevH = height;
       resize();
-      if (Math.abs(width - prevWidth) > 160) {
-        flakes = createFlakes(width, height);
+      if (Math.abs(width - prevW) > 140 || Math.abs(height - prevH) > 140) {
+        stars = createStars(width, height);
       }
     };
 
