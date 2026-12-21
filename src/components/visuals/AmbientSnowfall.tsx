@@ -7,16 +7,22 @@ interface Snowflake {
   y: number;
   r: number;
   speedY: number;
+  windX: number;
   driftAmp: number;
   driftFreq: number;
   phase: number;
   opacity: number;
+  twinkleSpeed: number;
+  rotation: number;
+  spinSpeed: number;
+  isCrystal: boolean;
 }
 
 /**
- * Subtle, non-intrusive ambient snowfall rendered in Warm Ivory Cream (#FFF0DC)
- * over the Deep Crimson Burgundy canvas. Automatically respects prefers-reduced-motion
- * and pauses when the browser tab is hidden.
+ * Lively, serene layered snowfall in Warm Ivory Cream (#FFF0DC) over the
+ * Deep Crimson Burgundy canvas: soft depth-of-field bokeh flakes plus a few
+ * delicate rotating 6-point crystal flakes. Keeps pointer-events: none so
+ * text selection, scrolling, graphs, and buttons stay completely unobstructed.
  */
 export function AmbientSnowfall() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -40,21 +46,59 @@ export function AmbientSnowfall() {
     let isRunning = !document.hidden;
 
     const createFlakes = (w: number, h: number): Snowflake[] => {
-      // Sparse, serene count scaled smoothly to viewport width
-      const count = Math.max(22, Math.min(54, Math.floor(w / 32)));
-      return Array.from({ length: count }, () => {
-        const depth = Math.random(); // 0 = distant tiny speck, 1 = closer soft flake
+      const count = Math.max(48, Math.min(115, Math.floor(w / 14)));
+      return Array.from({ length: count }, (_, idx) => {
+        const depth = Math.random(); // 0 = distant, 1 = foreground
+        const isCrystal = depth > 0.78 && idx % 3 === 0;
         return {
           x: Math.random() * w,
           y: Math.random() * h,
-          r: 0.75 + depth * 1.9,
-          speedY: 14 + depth * 22, // pixels per second (gentle, unhurried fall)
-          driftAmp: 8 + depth * 16,
-          driftFreq: 0.35 + Math.random() * 0.45,
+          r: isCrystal ? 4.2 + Math.random() * 2.6 : 1.0 + depth * 3.1,
+          speedY: 20 + depth * 40, // lively yet graceful fall (px/s)
+          windX: 6 + depth * 12, // gentle diagonal breeze
+          driftAmp: 12 + depth * 28,
+          driftFreq: 0.45 + Math.random() * 0.65,
           phase: Math.random() * Math.PI * 2,
-          opacity: 0.09 + depth * 0.16,
+          opacity: isCrystal ? 0.28 + Math.random() * 0.24 : 0.16 + depth * 0.36,
+          twinkleSpeed: 1.0 + Math.random() * 1.8,
+          rotation: Math.random() * Math.PI * 2,
+          spinSpeed: (Math.random() - 0.5) * 0.85,
+          isCrystal,
         };
       });
+    };
+
+    const drawCrystal = (
+      context: CanvasRenderingContext2D,
+      radius: number,
+      alpha: number
+    ) => {
+      context.strokeStyle = `rgba(255, 240, 220, ${alpha.toFixed(3)})`;
+      context.lineWidth = 0.85;
+      context.lineCap = "round";
+      context.beginPath();
+      for (let arm = 0; arm < 3; arm += 1) {
+        const angle = (arm * Math.PI) / 3;
+        const dx = Math.cos(angle) * radius;
+        const dy = Math.sin(angle) * radius;
+        context.moveTo(-dx, -dy);
+        context.lineTo(dx, dy);
+
+        // Delicate side ticks on each arm
+        const tickDist = radius * 0.58;
+        const tickLen = radius * 0.26;
+        for (const dir of [-1, 1]) {
+          const bx = Math.cos(angle) * tickDist * dir;
+          const by = Math.sin(angle) * tickDist * dir;
+          const a1 = angle + Math.PI / 4;
+          const a2 = angle - Math.PI / 4;
+          context.moveTo(bx, by);
+          context.lineTo(bx + Math.cos(a1) * tickLen * dir, by + Math.sin(a1) * tickLen * dir);
+          context.moveTo(bx, by);
+          context.lineTo(bx + Math.cos(a2) * tickLen * dir, by + Math.sin(a2) * tickLen * dir);
+        }
+      }
+      context.stroke();
     };
 
     const resize = () => {
@@ -82,18 +126,44 @@ export function AmbientSnowfall() {
       for (let i = 0; i < flakes.length; i += 1) {
         const f = flakes[i];
         f.y += f.speedY * dt;
-        const swayX = Math.sin(elapsed * f.driftFreq + f.phase) * f.driftAmp;
-        const drawX = (f.x + swayX + width) % width;
+        f.x += f.windX * dt;
+        f.rotation += f.spinSpeed * dt;
 
-        if (f.y > height + 8) {
-          f.y = -8;
+        const swayX = Math.sin(elapsed * f.driftFreq + f.phase) * f.driftAmp;
+        const drawX = ((f.x + swayX) % (width + 24) + (width + 24)) % (width + 24) - 12;
+
+        if (f.y > height + 14) {
+          f.y = -12;
           f.x = Math.random() * width;
         }
 
-        ctx.beginPath();
-        ctx.arc(drawX, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 240, 220, ${f.opacity.toFixed(3)})`;
-        ctx.fill();
+        const twinkle = 0.78 + Math.sin(elapsed * f.twinkleSpeed + f.phase) * 0.22;
+        const alpha = f.opacity * twinkle;
+
+        if (f.isCrystal) {
+          ctx.save();
+          ctx.translate(drawX, f.y);
+          ctx.rotate(f.rotation);
+          drawCrystal(ctx, f.r, alpha);
+          ctx.restore();
+        } else {
+          // Soft bokeh glow halo for larger foreground flakes
+          if (f.r > 2.4) {
+            const grad = ctx.createRadialGradient(drawX, f.y, 0, drawX, f.y, f.r * 2.1);
+            grad.addColorStop(0, `rgba(255, 240, 220, ${(alpha * 0.9).toFixed(3)})`);
+            grad.addColorStop(0.5, `rgba(255, 240, 220, ${(alpha * 0.3).toFixed(3)})`);
+            grad.addColorStop(1, "rgba(255, 240, 220, 0)");
+            ctx.beginPath();
+            ctx.arc(drawX, f.y, f.r * 2.1, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.arc(drawX, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 240, 220, ${alpha.toFixed(3)})`;
+          ctx.fill();
+        }
       }
 
       animId = window.requestAnimationFrame(draw);

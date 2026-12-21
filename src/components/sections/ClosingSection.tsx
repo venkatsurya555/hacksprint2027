@@ -65,15 +65,20 @@ export function ClosingSection() {
           </p>
 
           {/* Animated final verification pipeline strip */}
-          <div className="mx-auto mt-14 max-w-4xl border border-pure/15 bg-surface-1/90 p-5 sm:p-7">
+          <div className="relative mx-auto mt-14 max-w-4xl overflow-hidden border border-pure/15 bg-surface-1/90 p-5 sm:p-7">
+            <span
+              className="animate-scan-sweep pointer-events-none absolute right-0 top-0 left-0 h-px w-1/3 bg-gold/75"
+              aria-hidden="true"
+            />
             <div className="flex flex-col items-center gap-3 md:flex-row md:justify-between">
               {CLOSING_STAGES.map((stage, i) => (
                 <React.Fragment key={stage}>
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, y: 14, scale: 0.96 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    whileHover={{ y: -3 }}
                     viewport={{ once: true }}
-                    transition={{ delay: i * 0.08, duration: 0.4 }}
+                    transition={{ delay: i * 0.1, duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                     className={`flex w-full items-center justify-center gap-2 border px-3.5 py-2.5 font-mono-tech text-[10px] tracking-[0.12em] uppercase md:w-auto ${
                       i === CLOSING_STAGES.length - 1
                         ? "border-gold bg-gold font-semibold text-midnight"

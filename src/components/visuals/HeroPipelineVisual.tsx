@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   FileCode2,
   GitBranch,
@@ -195,13 +195,14 @@ export function HeroPipelineVisual() {
                   <motion.button
                     key={node.id}
                     type="button"
-                    whileHover={{ y: -2 }}
-                    transition={{ duration: 0.18, ease: "easeOut" }}
+                    whileHover={{ y: -4, scale: 1.015 }}
+                    whileTap={{ scale: 0.985 }}
+                    transition={{ duration: 0.2, ease: "easeOut" }}
                     onClick={() => setActiveIdx(idx)}
                     onFocus={() => setIsPaused(true)}
                     className={`group relative flex cursor-pointer flex-col border p-3.5 text-left transition-all duration-200 ${
                       isActive
-                        ? "border-gold bg-gold/10"
+                        ? "border-gold bg-gold/10 shadow-[0_6px_24px_rgba(255,240,220,0.08)]"
                         : isCompleted
                         ? "border-pure/30 bg-surface-2 hover:border-pure/50"
                         : "border-pure/12 bg-midnight hover:border-pure/30"
@@ -251,16 +252,27 @@ export function HeroPipelineVisual() {
           </div>
 
           {/* Active stage telemetry readout */}
-          <div className="mt-6 grid grid-cols-1 gap-4 border border-pure/10 bg-midnight p-4 sm:grid-cols-12 sm:items-center">
-            <div className="sm:col-span-4">
-              <p className="font-mono-tech text-[10px] tracking-[0.18em] text-gold uppercase">
-                Stage {activeNode.step} Telemetry
-              </p>
-              <p className="mt-1 font-mono-tech text-xs text-pure">{activeNode.telemetry}</p>
-            </div>
-            <div className="border-t border-pure/10 pt-3 sm:col-span-8 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
-              <p className="text-sm leading-relaxed text-muted">{activeNode.insight}</p>
-            </div>
+          <div className="mt-6 overflow-hidden border border-pure/10 bg-midnight p-4">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeNode.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-center"
+              >
+                <div className="sm:col-span-4">
+                  <p className="font-mono-tech text-[10px] tracking-[0.18em] text-gold uppercase">
+                    Stage {activeNode.step} Telemetry
+                  </p>
+                  <p className="mt-1 font-mono-tech text-xs text-pure">{activeNode.telemetry}</p>
+                </div>
+                <div className="border-t border-pure/10 pt-3 sm:col-span-8 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
+                  <p className="text-sm leading-relaxed text-muted">{activeNode.insight}</p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>

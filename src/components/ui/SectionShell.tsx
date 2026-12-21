@@ -36,10 +36,10 @@ export function SectionShell({
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.18 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12 flex flex-col gap-6 md:mb-16 lg:flex-row lg:items-end lg:justify-between"
         >
           <div className="max-w-4xl">
@@ -48,7 +48,13 @@ export function SectionShell({
                 {number}
               </span>
               <span className="text-subtle">{eyebrow}</span>
-              <span className="hidden h-px w-12 bg-pure/15 sm:inline-block" />
+              <motion.span
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="hidden h-px w-16 origin-left bg-gold/55 sm:inline-block"
+              />
             </div>
             <h2 className="font-display text-3xl leading-[1.04] font-semibold tracking-[-0.03em] text-pure sm:text-4xl md:text-5xl lg:text-[54px]">
               {headline}
@@ -63,10 +69,10 @@ export function SectionShell({
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.08 }}
-          transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 24, scale: 0.99 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.06 }}
+          transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
           {children}
         </motion.div>

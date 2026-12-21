@@ -156,13 +156,18 @@ body {
 
 .animate-slow-spin {
   transform-origin: 230px 230px;
-  animation: slowSpin 42s linear infinite;
+  animation: slowSpin 26s linear infinite;
+}
+
+.animate-slow-spin-reverse {
+  transform-origin: 230px 230px;
+  animation: slowSpin 20s linear infinite reverse;
 }
 
 /* Gentle breathing glow for hero & closing backdrops */
 @keyframes ambientPulse {
   0%, 100% {
-    opacity: 0.78;
+    opacity: 0.65;
   }
   50% {
     opacity: 1;
@@ -170,7 +175,21 @@ body {
 }
 
 .animate-ambient-pulse {
-  animation: ambientPulse 6s ease-in-out infinite;
+  animation: ambientPulse 3.6s ease-in-out infinite;
+}
+
+/* Subtle gentle vertical float */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.5s ease-in-out infinite;
 }
 
 /* Crisp thin scanline sweep across pipeline header */
@@ -184,7 +203,7 @@ body {
 }
 
 .animate-scan-sweep {
-  animation: scanSweep 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: scanSweep 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -193,7 +212,9 @@ body {
   }
   .animate-signal-flow,
   .animate-slow-spin,
+  .animate-slow-spin-reverse,
   .animate-ambient-pulse,
+  .animate-gentle-float,
   .animate-scan-sweep {
     animation: none;
   }

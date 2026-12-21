@@ -81,23 +81,29 @@ export function OpeningSection() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ y: -2, scale: 1.015 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.18 }}
                 onClick={() => navigateToSection("problem")}
                 className="group inline-flex h-12 cursor-pointer items-center gap-2.5 border border-pure/25 bg-surface-1 px-5 font-mono-tech text-[11px] font-medium tracking-[0.14em] text-pure uppercase transition-colors hover:border-pure hover:bg-pure hover:text-midnight"
               >
                 <span>Explore the Platform</span>
                 <ArrowDown className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5" />
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ y: -2, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.18 }}
                 onClick={() => navigateToSection("demo")}
                 className="group inline-flex h-12 cursor-pointer items-center gap-2.5 bg-gold px-5 font-mono-tech text-[11px] font-semibold tracking-[0.14em] text-midnight uppercase transition-colors hover:bg-pure"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
                 <span>Experience Live Demo</span>
-              </button>
+              </motion.button>
             </div>
           </motion.div>
         </div>
