@@ -169,8 +169,8 @@ export function HeroPipelineVisual() {
                 y1="4"
                 x2="600"
                 y2="4"
-                stroke="#FFF0DC"
-                strokeOpacity="0.22"
+                stroke="#F5F3EF"
+                strokeOpacity="0.14"
                 strokeWidth="1.5"
               />
               <line
@@ -178,7 +178,7 @@ export function HeroPipelineVisual() {
                 y1="4"
                 x2="600"
                 y2="4"
-                stroke="#FFF0DC"
+                stroke="#FFC900"
                 strokeWidth="2"
                 strokeDasharray="10 18"
                 className="animate-signal-flow"
@@ -202,7 +202,7 @@ export function HeroPipelineVisual() {
                     onFocus={() => setIsPaused(true)}
                     className={`group relative flex cursor-pointer flex-col border p-3.5 text-left transition-all duration-200 ${
                       isActive
-                        ? "border-gold bg-gold/10 shadow-[0_6px_24px_rgba(255,240,220,0.08)]"
+                        ? "border-gold bg-gold/10 shadow-[0_6px_24px_rgba(255,201,0,0.12)]"
                         : isCompleted
                         ? "border-pure/30 bg-surface-2 hover:border-pure/50"
                         : "border-pure/12 bg-midnight hover:border-pure/30"

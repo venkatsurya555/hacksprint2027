@@ -19,8 +19,8 @@ interface Snowflake {
 }
 
 /**
- * Lively, serene layered snowfall in Warm Ivory Cream (#FFF0DC) over the
- * Deep Crimson Burgundy canvas: soft depth-of-field bokeh flakes plus a few
+ * Lively, serene layered snowfall in Pure White (#F5F3EF) over the
+ * Midnight Black moving background: soft depth-of-field bokeh flakes plus a few
  * delicate rotating 6-point crystal flakes. Keeps pointer-events: none so
  * text selection, scrolling, graphs, and buttons stay completely unobstructed.
  */
@@ -73,7 +73,7 @@ export function AmbientSnowfall() {
       radius: number,
       alpha: number
     ) => {
-      context.strokeStyle = `rgba(255, 240, 220, ${alpha.toFixed(3)})`;
+      context.strokeStyle = `rgba(245, 243, 239, ${alpha.toFixed(3)})`;
       context.lineWidth = 0.85;
       context.lineCap = "round";
       context.beginPath();
@@ -150,9 +150,9 @@ export function AmbientSnowfall() {
           // Soft bokeh glow halo for larger foreground flakes
           if (f.r > 2.4) {
             const grad = ctx.createRadialGradient(drawX, f.y, 0, drawX, f.y, f.r * 2.1);
-            grad.addColorStop(0, `rgba(255, 240, 220, ${(alpha * 0.9).toFixed(3)})`);
-            grad.addColorStop(0.5, `rgba(255, 240, 220, ${(alpha * 0.3).toFixed(3)})`);
-            grad.addColorStop(1, "rgba(255, 240, 220, 0)");
+            grad.addColorStop(0, `rgba(245, 243, 239, ${(alpha * 0.9).toFixed(3)})`);
+            grad.addColorStop(0.5, `rgba(245, 243, 239, ${(alpha * 0.3).toFixed(3)})`);
+            grad.addColorStop(1, "rgba(245, 243, 239, 0)");
             ctx.beginPath();
             ctx.arc(drawX, f.y, f.r * 2.1, 0, Math.PI * 2);
             ctx.fillStyle = grad;
@@ -161,7 +161,7 @@ export function AmbientSnowfall() {
 
           ctx.beginPath();
           ctx.arc(drawX, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 240, 220, ${alpha.toFixed(3)})`;
+          ctx.fillStyle = `rgba(245, 243, 239, ${alpha.toFixed(3)})`;
           ctx.fill();
         }
       }

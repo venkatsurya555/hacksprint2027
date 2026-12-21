@@ -20,7 +20,7 @@ export function OpeningSection() {
         className="animate-ambient-pulse pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 72% 52% at 50% 18%, rgba(255,240,220,0.08), transparent 72%)",
+            "radial-gradient(ellipse 72% 52% at 50% 18%, rgba(255,201,0,0.06), transparent 72%)",
         }}
         aria-hidden="true"
       />

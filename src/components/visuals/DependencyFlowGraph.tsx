@@ -176,27 +176,27 @@ export function DependencyFlowGraph({
         animated: isHighlighted,
         type: "smoothstep",
         style: {
-          stroke: "#FFF0DC",
-          strokeOpacity: isHighlighted ? 0.95 : visibleModuleIds.has(selectedId) ? 0.2 : 0.36,
+          stroke: isHighlighted ? "#FFC900" : "#F5F3EF",
+          strokeOpacity: isHighlighted ? 0.95 : visibleModuleIds.has(selectedId) ? 0.14 : 0.3,
           strokeWidth: isHighlighted ? 2.2 : 1.1,
         },
         labelStyle: {
-          fill: "#FFF0DC",
+          fill: "#FFC900",
           fontSize: 9,
           fontFamily: "var(--font-jetbrains-mono)",
           textTransform: "uppercase",
         },
         labelBgStyle: {
-          fill: "#4B060B",
+          fill: "#08090B",
           fillOpacity: 1,
-          stroke: "rgba(255, 240, 220, 0.48)",
+          stroke: "rgba(255, 201, 0, 0.38)",
           strokeWidth: 0.75,
         },
         labelBgPadding: [6, 3],
         labelBgBorderRadius: 0,
         markerEnd: {
           type: MarkerType.ArrowClosed,
-          color: isHighlighted ? "#FFF0DC" : "rgba(255,240,220,0.34)",
+          color: isHighlighted ? "#FFC900" : "rgba(245,243,239,0.28)",
           width: 14,
           height: 14,
         },
@@ -280,7 +280,7 @@ export function DependencyFlowGraph({
             proOptions={{ hideAttribution: true }}
             nodesConnectable={false}
           >
-            <Background color="rgba(255, 240, 220, 0.12)" gap={24} size={1} />
+            <Background color="rgba(245, 243, 239, 0.08)" gap={24} size={1} />
             <Controls showInteractive={false} position="bottom-left" />
           </ReactFlow>
 

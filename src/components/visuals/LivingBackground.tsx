@@ -42,9 +42,9 @@ const GLOW_ORBS: GlowOrb[] = [
     speedY: 0.12,
     radiusRatio: 0.52,
     colorStops: [
-      [158, 22, 32, 0.46],
-      [121, 11, 19, 0.14],
-      [121, 11, 19, 0],
+      [255, 201, 0, 0.085],
+      [255, 201, 0, 0.025],
+      [8, 9, 11, 0],
     ],
   },
   {
@@ -56,9 +56,9 @@ const GLOW_ORBS: GlowOrb[] = [
     speedY: 0.15,
     radiusRatio: 0.58,
     colorStops: [
-      [68, 4, 9, 0.68],
-      [95, 8, 15, 0.26],
-      [121, 11, 19, 0],
+      [22, 26, 34, 0.58],
+      [13, 15, 19, 0.28],
+      [8, 9, 11, 0],
     ],
   },
   {
@@ -70,9 +70,9 @@ const GLOW_ORBS: GlowOrb[] = [
     speedY: -0.17,
     radiusRatio: 0.44,
     colorStops: [
-      [255, 240, 220, 0.075],
-      [182, 54, 48, 0.08],
-      [121, 11, 19, 0],
+      [245, 243, 239, 0.055],
+      [255, 201, 0, 0.03],
+      [8, 9, 11, 0],
     ],
   },
   {
@@ -84,17 +84,17 @@ const GLOW_ORBS: GlowOrb[] = [
     speedY: -0.13,
     radiusRatio: 0.42,
     colorStops: [
-      [255, 240, 220, 0.055],
-      [121, 11, 19, 0.08],
-      [121, 11, 19, 0],
+      [255, 201, 0, 0.06],
+      [13, 15, 19, 0.12],
+      [8, 9, 11, 0],
     ],
   },
 ];
 
 /**
- * Living cinematic background designed strictly in Deep Crimson Burgundy (#790B13)
- * and Warm Ivory Cream (#FFF0DC):
- * 1. Drifting velvet aurora light pools (burgundy, deep wine, ruby, warm ivory sheen)
+ * Living cinematic background strictly matching Midnight Black (#08090B),
+ * Pure White (#F5F3EF), and Vibrant Golden Yellow (#FFC900):
+ * 1. Drifting aurora light pools (subtle slate, golden amber sheen, pure white mist)
  * 2. Continuous silky topographic wave ribbons moving gracefully across the viewport
  * 3. Slow parallax architectural grid + subtle corner compass rings
  * Runs smoothly on 60fps canvas, pauses on hidden tabs, and honors prefers-reduced-motion.
@@ -131,8 +131,8 @@ export function LivingBackground() {
     };
 
     const drawCornerArcs = (t: number) => {
-      const arcColor = "rgba(255, 240, 220, 0.085)";
-      const arcAccent = "rgba(255, 240, 220, 0.14)";
+      const arcColor = "rgba(245, 243, 239, 0.075)";
+      const arcAccent = "rgba(255, 201, 0, 0.18)";
       const rBase = Math.min(width, height) * 0.34;
 
       // Top-right rotating compass geometry
@@ -168,8 +168,8 @@ export function LivingBackground() {
     };
 
     const drawFrame = (t: number) => {
-      // Base rich crimson burgundy fill
-      ctx.fillStyle = "#790B13";
+      // Base Midnight Black fill
+      ctx.fillStyle = "#08090B";
       ctx.fillRect(0, 0, width, height);
 
       // Layer 1: Drifting liquid-silk gradient light pools
@@ -199,7 +199,7 @@ export function LivingBackground() {
       const offsetX = (t * 8) % gridSize;
       const offsetY = ((t * 5) - scrollY * 0.08) % gridSize;
       ctx.beginPath();
-      ctx.strokeStyle = "rgba(255, 240, 220, 0.042)";
+      ctx.strokeStyle = "rgba(245, 243, 239, 0.038)";
       ctx.lineWidth = 0.75;
       for (let x = offsetX - gridSize; x < width + gridSize; x += gridSize) {
         ctx.moveTo(x, 0);
@@ -227,7 +227,7 @@ export function LivingBackground() {
             ctx.lineTo(x, y);
           }
         }
-        ctx.strokeStyle = `rgba(255, 240, 220, ${wave.opacity})`;
+        ctx.strokeStyle = `rgba(245, 243, 239, ${wave.opacity})`;
         ctx.lineWidth = wave.lineWidth;
         ctx.stroke();
       }
@@ -235,7 +235,7 @@ export function LivingBackground() {
       // Layer 4: Subtle corner rotating geometric compass arcs
       drawCornerArcs(t);
 
-      // Subtle diagonal light sheen sweeping smoothly across canvas
+      // Subtle diagonal golden light sheen sweeping smoothly across canvas
       const sheenX = ((t * 0.045) % 1.8 - 0.4) * width;
       const sheenGrad = ctx.createLinearGradient(
         sheenX - width * 0.25,
@@ -243,9 +243,9 @@ export function LivingBackground() {
         sheenX + width * 0.25,
         height
       );
-      sheenGrad.addColorStop(0, "rgba(255, 240, 220, 0)");
-      sheenGrad.addColorStop(0.5, "rgba(255, 240, 220, 0.038)");
-      sheenGrad.addColorStop(1, "rgba(255, 240, 220, 0)");
+      sheenGrad.addColorStop(0, "rgba(255, 201, 0, 0)");
+      sheenGrad.addColorStop(0.5, "rgba(255, 201, 0, 0.042)");
+      sheenGrad.addColorStop(1, "rgba(255, 201, 0, 0)");
       ctx.fillStyle = sheenGrad;
       ctx.fillRect(0, 0, width, height);
 
@@ -258,8 +258,8 @@ export function LivingBackground() {
         height * 0.5,
         Math.max(width, height) * 0.78
       );
-      vignette.addColorStop(0, "rgba(121, 11, 19, 0)");
-      vignette.addColorStop(1, "rgba(58, 4, 9, 0.52)");
+      vignette.addColorStop(0, "rgba(8, 9, 11, 0)");
+      vignette.addColorStop(1, "rgba(3, 4, 6, 0.58)");
       ctx.fillStyle = vignette;
       ctx.fillRect(0, 0, width, height);
     };

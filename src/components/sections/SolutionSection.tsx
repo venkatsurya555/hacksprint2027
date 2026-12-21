@@ -56,8 +56,8 @@ export function SolutionSection() {
                 cx="230"
                 cy="230"
                 r="172"
-                stroke="#FFF0DC"
-                strokeOpacity="0.24"
+                stroke="#F5F3EF"
+                strokeOpacity="0.16"
                 strokeDasharray="6 8"
                 className="animate-slow-spin"
               />
@@ -65,8 +65,8 @@ export function SolutionSection() {
                 cx="230"
                 cy="230"
                 r="118"
-                stroke="#FFF0DC"
-                strokeOpacity="0.4"
+                stroke="#FFC900"
+                strokeOpacity="0.38"
                 strokeDasharray="3 5"
                 className="animate-slow-spin-reverse"
               />
@@ -74,8 +74,8 @@ export function SolutionSection() {
                 cx="230"
                 cy="230"
                 r="76"
-                stroke="#FFF0DC"
-                strokeOpacity="0.28"
+                stroke="#F5F3EF"
+                strokeOpacity="0.22"
                 className="animate-ambient-pulse"
               />
               {[0, 1, 2, 3, 4].map((idx) => {
@@ -90,8 +90,8 @@ export function SolutionSection() {
                     y1="230"
                     x2={x2}
                     y2={y2}
-                    stroke="#FFF0DC"
-                    strokeOpacity={isActive ? 0.95 : 0.2}
+                    stroke={isActive ? "#FFC900" : "#F5F3EF"}
+                    strokeOpacity={isActive ? 0.95 : 0.16}
                     strokeWidth={isActive ? 2 : 1}
                     strokeDasharray={isActive ? "6 6" : undefined}
                     className={isActive ? "animate-signal-flow" : undefined}
@@ -101,7 +101,7 @@ export function SolutionSection() {
             </svg>
 
             {/* Center Verification Hub */}
-            <div className="animate-gentle-float relative z-10 flex h-32 w-32 flex-col items-center justify-center border border-gold bg-midnight text-center shadow-[0_0_0_8px_rgba(95,8,15,0.92)]">
+            <div className="animate-gentle-float relative z-10 flex h-32 w-32 flex-col items-center justify-center border border-gold bg-midnight text-center shadow-[0_0_0_8px_rgba(8,9,11,0.9)]">
               <BrandLogo size={26} />
               <span className="mt-2 font-mono-tech text-[9px] tracking-[0.18em] text-gold uppercase">
                 Verification
