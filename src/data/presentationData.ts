@@ -2,21 +2,22 @@ export type SectionMeta = {
   id: string;
   number: string;
   shortLabel: string;
+  navLabel: string;
   title: string;
 };
 
 export const PRESENTATION_SECTIONS: SectionMeta[] = [
-  { id: "opening", number: "01", shortLabel: "OPENING", title: "Cinematic Opening" },
-  { id: "problem", number: "02", shortLabel: "PROBLEM", title: "The Problem" },
-  { id: "solution", number: "03", shortLabel: "SOLUTION", title: "Our Solution" },
-  { id: "workflow", number: "04", shortLabel: "WORKFLOW", title: "How It Works" },
-  { id: "innovation", number: "05", shortLabel: "INNOVATION", title: "Core Innovation" },
-  { id: "demo", number: "06", shortLabel: "LIVE DEMO", title: "Interactive Demo" },
-  { id: "passport", number: "07", shortLabel: "PASSPORT", title: "Change Passport" },
-  { id: "architecture", number: "08", shortLabel: "ARCHITECTURE", title: "System Architecture" },
-  { id: "impact", number: "09", shortLabel: "IMPACT", title: "Expected Impact" },
-  { id: "roadmap", number: "10", shortLabel: "ROADMAP", title: "Future Roadmap" },
-  { id: "closing", number: "11", shortLabel: "CLOSING", title: "Final Closing" },
+  { id: "opening", number: "01", shortLabel: "OPENING", navLabel: "Overview", title: "Cinematic Opening" },
+  { id: "problem", number: "02", shortLabel: "PROBLEM", navLabel: "The Problem", title: "The Problem" },
+  { id: "solution", number: "03", shortLabel: "SOLUTION", navLabel: "Our Solution", title: "Our Solution" },
+  { id: "workflow", number: "04", shortLabel: "WORKFLOW", navLabel: "Workflow", title: "How It Works" },
+  { id: "innovation", number: "05", shortLabel: "INNOVATION", navLabel: "Core Innovation", title: "Core Innovation" },
+  { id: "demo", number: "06", shortLabel: "LIVE DEMO", navLabel: "Live Demo", title: "Interactive Demo" },
+  { id: "passport", number: "07", shortLabel: "PASSPORT", navLabel: "Change Passport", title: "Change Passport" },
+  { id: "architecture", number: "08", shortLabel: "ARCHITECTURE", navLabel: "Architecture", title: "System Architecture" },
+  { id: "impact", number: "09", shortLabel: "IMPACT", navLabel: "Impact", title: "Expected Impact" },
+  { id: "roadmap", number: "10", shortLabel: "ROADMAP", navLabel: "Roadmap", title: "Future Roadmap" },
+  { id: "closing", number: "11", shortLabel: "CLOSING", navLabel: "Closing", title: "Final Closing" },
 ];
 
 export interface ProblemComponent {

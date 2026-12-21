@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
 import { ArrowRight, Menu, X, RotateCcw } from "lucide-react";
 import { PRESENTATION_SECTIONS } from "@/data/presentationData";
@@ -11,6 +11,8 @@ export function PresentationNav() {
   const { navigateToSection, resetDemoState } = usePresentation();
   const [activeId, setActiveId] = useState<string>("opening");
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
+  const desktopTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const mobileTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -44,6 +46,20 @@ export function PresentationNav() {
     return () => observer.disconnect();
   }, []);
 
+  // Auto-scroll active navigation tab into view smoothly on scroll/key navigation
+  useEffect(() => {
+    desktopTabRefs.current[activeId]?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+    mobileTabRefs.current[activeId]?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }, [activeId]);
+
   // Keyboard navigation between presentation sections
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -74,7 +90,7 @@ export function PresentationNav() {
         setMenuOpen(false);
       } else if (e.key === "Home") {
         e.preventDefault();
-        navigateToSection("opening");
+        window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (e.key === "End") {
         e.preventDefault();
         navigateToSection("closing");
@@ -85,12 +101,6 @@ export function PresentationNav() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [activeId, menuOpen, navigateToSection]);
 
-  const activeIndex = Math.max(
-    0,
-    PRESENTATION_SECTIONS.findIndex((s) => s.id === activeId)
-  );
-  const activeMeta = PRESENTATION_SECTIONS[activeIndex] ?? PRESENTATION_SECTIONS[0];
-
   const handleRestart = () => {
     resetDemoState();
     setMenuOpen(false);
@@ -99,14 +109,14 @@ export function PresentationNav() {
 
   return (
     <>
-      <header className="fixed top-0 right-0 left-0 z-50 h-16 border-b border-pure/10 bg-midnight/90 backdrop-blur-md">
-        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
+      <header className="fixed top-0 right-0 left-0 z-50 border-b border-pure/10 bg-midnight/92 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-4 px-4 sm:px-6 lg:px-8">
           {/* Left: Brand logo + project name */}
           <button
             type="button"
-            onClick={() => navigateToSection("opening")}
-            className="flex cursor-pointer items-center gap-3 text-left transition-opacity hover:opacity-85"
-            aria-label="Go to opening slide"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex shrink-0 cursor-pointer items-center gap-3 text-left transition-opacity hover:opacity-85"
+            aria-label="Go to overview"
           >
             <BrandLogo size={26} />
             <div className="flex flex-col leading-none">
@@ -119,43 +129,51 @@ export function PresentationNav() {
             </div>
           </button>
 
-          {/* Center: Compact active section readout + quick jump bar */}
-          <div className="hidden items-center gap-4 lg:flex">
-            <div className="flex items-center gap-2 border border-pure/10 bg-surface-1 px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.18em] uppercase">
-              <span className="text-gold tabular-nums">{activeMeta.number}</span>
-              <span className="text-dim">/</span>
-              <span className="text-subtle tabular-nums">11</span>
-              <span className="mx-1 h-3 w-px bg-pure/15" />
-              <span className="text-pure">{activeMeta.shortLabel}</span>
-            </div>
-
-            <nav aria-label="Presentation sections" className="flex items-center gap-1">
-              {PRESENTATION_SECTIONS.map((sec) => {
-                const isActive = sec.id === activeId;
-                return (
-                  <button
-                    key={sec.id}
-                    type="button"
-                    onClick={() => navigateToSection(sec.id)}
-                    title={`${sec.number} · ${sec.title}`}
-                    aria-label={`Jump to section ${sec.number}: ${sec.title}`}
-                    className="group flex h-6 cursor-pointer items-center px-1"
-                  >
-                    <span
-                      className={`block transition-all duration-200 ${
-                        isActive
-                          ? "h-1.5 w-5 bg-gold"
-                          : "h-1.5 w-1.5 bg-pure/20 group-hover:bg-pure/60"
-                      }`}
+          {/* Center (Desktop): Clean project-named section tabs with golden active pill & bottom bar */}
+          <nav
+            aria-label="Presentation sections"
+            className="no-scrollbar hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto px-2 lg:flex"
+          >
+            {PRESENTATION_SECTIONS.map((sec) => {
+              const isActive = sec.id === activeId;
+              return (
+                <button
+                  key={sec.id}
+                  ref={(el) => {
+                    desktopTabRefs.current[sec.id] = el;
+                  }}
+                  type="button"
+                  onClick={() => navigateToSection(sec.id)}
+                  title={`${sec.number} · ${sec.title}`}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`relative shrink-0 cursor-pointer rounded-md px-3 py-1.5 text-center font-sans text-[12px] leading-tight font-medium transition-colors ${
+                    isActive
+                      ? "text-gold"
+                      : "text-muted hover:bg-surface-2/80 hover:text-pure"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill-desktop"
+                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                      className="pointer-events-none absolute inset-0 rounded-md border border-gold/25 bg-gold/14"
                     />
-                  </button>
-                );
-              })}
-            </nav>
-          </div>
+                  )}
+                  <span className="relative z-10 whitespace-nowrap">{sec.navLabel}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-underline-desktop"
+                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                      className="pointer-events-none absolute right-2 bottom-0 left-2 h-[2px] rounded-full bg-gold"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
 
-          {/* Right: Start Demo + Index toggle */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Right: Start Demo + Index drawer toggle */}
+          <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-2.5 lg:ml-0">
             <button
               type="button"
               onClick={() => navigateToSection("demo")}
@@ -176,6 +194,37 @@ export function PresentationNav() {
             </button>
           </div>
         </div>
+
+        {/* Mobile / Tablet: Compact scrollable named section tabs bar */}
+        <nav
+          aria-label="Mobile presentation sections"
+          className="no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-pure/10 bg-midnight/95 px-3 py-1.5 lg:hidden"
+        >
+          {PRESENTATION_SECTIONS.map((sec) => {
+            const isActive = sec.id === activeId;
+            return (
+              <button
+                key={sec.id}
+                ref={(el) => {
+                  mobileTabRefs.current[sec.id] = el;
+                }}
+                type="button"
+                onClick={() => navigateToSection(sec.id)}
+                aria-current={isActive ? "true" : undefined}
+                className={`relative shrink-0 cursor-pointer rounded-md px-3 py-1.5 font-sans text-[12px] font-medium whitespace-nowrap transition-colors ${
+                  isActive
+                    ? "border border-gold/25 bg-gold/14 text-gold"
+                    : "text-muted hover:text-pure"
+                }`}
+              >
+                {sec.navLabel}
+                {isActive && (
+                  <span className="pointer-events-none absolute right-2 bottom-0 left-2 h-[2px] rounded-full bg-gold" />
+                )}
+              </button>
+            );
+          })}
+        </nav>
 
         {/* Continuous Golden Progress Indicator */}
         <motion.div
@@ -201,7 +250,7 @@ export function PresentationNav() {
               exit={{ x: "100%" }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="ml-auto flex h-full w-full max-w-sm flex-col border-l border-pure/12 bg-surface-1 pt-20 pb-8"
+              className="ml-auto flex h-full w-full max-w-sm flex-col border-l border-pure/12 bg-surface-1 pt-28 pb-8 lg:pt-20"
               aria-label="Presentation Index Drawer"
             >
               <div className="border-b border-pure/10 px-6 pb-4">
@@ -238,7 +287,7 @@ export function PresentationNav() {
                         >
                           {sec.number}
                         </span>
-                        <span className="font-display text-sm font-medium">{sec.title}</span>
+                        <span className="font-display text-sm font-medium">{sec.navLabel}</span>
                       </div>
                       {isActive && <span className="h-1.5 w-1.5 bg-gold" />}
                     </button>
@@ -274,7 +323,7 @@ export function PresentationNav() {
               type="button"
               onClick={() => navigateToSection(sec.id)}
               className="group flex cursor-pointer items-center gap-2"
-              aria-label={`Section ${sec.number}: ${sec.title}`}
+              aria-label={`Section ${sec.number}: ${sec.navLabel}`}
             >
               <span
                 className={`font-mono-tech text-[9px] tracking-[0.18em] uppercase transition-opacity ${
@@ -283,7 +332,7 @@ export function PresentationNav() {
                     : "text-subtle opacity-0 group-hover:opacity-100"
                 }`}
               >
-                {sec.shortLabel}
+                {sec.navLabel}
               </span>
               <span
                 className={`block transition-all ${

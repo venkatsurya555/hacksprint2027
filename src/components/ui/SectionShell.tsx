@@ -30,7 +30,7 @@ export function SectionShell({
     <section
       id={id}
       data-section-id={id}
-      className={`relative scroll-mt-16 py-24 md:py-32 ${
+      className={`relative scroll-mt-28 py-24 md:py-32 lg:scroll-mt-16 ${
         showTopBorder ? "border-t border-pure/10" : ""
       } ${className}`}
     >

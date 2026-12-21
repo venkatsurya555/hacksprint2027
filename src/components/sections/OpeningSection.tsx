@@ -13,7 +13,7 @@ export function OpeningSection() {
     <section
       id="opening"
       data-section-id="opening"
-      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-transparent pt-24 pb-16 md:pt-28 md:pb-20"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-transparent pt-32 pb-16 lg:pt-28 lg:pb-20"
     >
       {/* Subtle open vignette preserving the moving living canvas behind */}
       <div
