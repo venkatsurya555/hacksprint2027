@@ -4,6 +4,7 @@ import React from "react";
 import { MotionConfig } from "framer-motion";
 import { PresentationProvider } from "@/context/PresentationContext";
 import { PresentationNav } from "@/components/navigation/PresentationNav";
+import { AmbientSnowfall } from "@/components/visuals/AmbientSnowfall";
 import { OpeningSection } from "@/components/sections/OpeningSection";
 import { ProblemSection } from "@/components/sections/ProblemSection";
 import { SolutionSection } from "@/components/sections/SolutionSection";
@@ -21,6 +22,7 @@ export default function HomePage() {
     <MotionConfig reducedMotion="user">
       <PresentationProvider>
         <div className="relative min-h-screen bg-midnight text-pure">
+          <AmbientSnowfall />
           <PresentationNav />
           <main>
             <OpeningSection />
