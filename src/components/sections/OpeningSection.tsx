@@ -13,19 +13,14 @@ export function OpeningSection() {
     <section
       id="opening"
       data-section-id="opening"
-      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-midnight pt-24 pb-16 md:pt-28 md:pb-20"
+      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-transparent pt-24 pb-16 md:pt-28 md:pb-20"
     >
-      {/* Subtle architectural engineering grid backdrop */}
-      <div
-        className="bg-engineering-grid pointer-events-none absolute inset-0 opacity-55"
-        aria-hidden="true"
-      />
-      {/* Top vignette fading edges gently into deep crimson burgundy */}
+      {/* Subtle open vignette preserving the moving living canvas behind */}
       <div
         className="animate-ambient-pulse pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 75% 55% at 50% 15%, rgba(255,240,220,0.09), transparent 70%), linear-gradient(180deg, rgba(75,6,11,0.35) 0%, #790B13 100%)",
+            "radial-gradient(ellipse 72% 52% at 50% 18%, rgba(255,240,220,0.08), transparent 72%)",
         }}
         aria-hidden="true"
       />

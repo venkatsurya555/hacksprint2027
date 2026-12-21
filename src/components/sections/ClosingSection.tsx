@@ -26,17 +26,13 @@ export function ClosingSection() {
     <section
       id="closing"
       data-section-id="closing"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden border-t border-pure/12 bg-midnight py-24 md:py-28"
+      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden border-t border-pure/12 bg-transparent py-24 md:py-28"
     >
-      <div
-        className="bg-engineering-grid pointer-events-none absolute inset-0 opacity-45"
-        aria-hidden="true"
-      />
       <div
         className="animate-ambient-pulse pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 65% 50% at 50% 60%, rgba(255,240,220,0.11), transparent 72%)",
+            "radial-gradient(ellipse 65% 50% at 50% 60%, rgba(255,240,220,0.09), transparent 72%)",
         }}
         aria-hidden="true"
       />
