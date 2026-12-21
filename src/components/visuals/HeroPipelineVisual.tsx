@@ -169,8 +169,8 @@ export function HeroPipelineVisual() {
                 y1="4"
                 x2="600"
                 y2="4"
-                stroke="#FDFBD4"
-                strokeOpacity="0.14"
+                stroke="#FFF0DC"
+                strokeOpacity="0.22"
                 strokeWidth="1.5"
               />
               <line
@@ -178,7 +178,7 @@ export function HeroPipelineVisual() {
                 y1="4"
                 x2="600"
                 y2="4"
-                stroke="#FF4D00"
+                stroke="#FFF0DC"
                 strokeWidth="2"
                 strokeDasharray="10 18"
                 className="animate-signal-flow"

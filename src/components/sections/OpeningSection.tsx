@@ -20,12 +20,12 @@ export function OpeningSection() {
         className="bg-engineering-grid pointer-events-none absolute inset-0 opacity-55"
         aria-hidden="true"
       />
-      {/* Top vignette fading edges gently into ink black */}
+      {/* Top vignette fading edges gently into deep crimson burgundy */}
       <div
         className="animate-ambient-pulse pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 75% 55% at 50% 15%, rgba(255,77,0,0.09), transparent 70%), linear-gradient(180deg, rgba(5,5,5,0.2) 0%, #050505 100%)",
+            "radial-gradient(ellipse 75% 55% at 50% 15%, rgba(255,240,220,0.09), transparent 70%), linear-gradient(180deg, rgba(75,6,11,0.35) 0%, #790B13 100%)",
         }}
         aria-hidden="true"
       />

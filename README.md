@@ -16,7 +16,7 @@ An interactive national-level hackathon presentation prototype for an intelligen
 
 ## Highlights
 
-- **Strict Brand Palette:** Cream (`#FDFBD4`), Ink (`#050505`), and Red Orange (`#FF4D00`).
+- **Strict Brand Palette:** Deep Crimson Burgundy (`#790B13`) and Warm Ivory Cream (`#FFF0DC`).
 - **11-Section Keynote Experience:** Cinematic Opening, Problem Blast-Radius Explorer, Solution Core, 7-Step Workflow, Core Innovation (`@xyflow/react` dependency graph), 10-Stage Interactive Live Demo (password reset scenario), Verifiable Change Passport (JSON & Markdown export), Technology Architecture, Expected Impact (illustrative Recharts visuals + evaluation framework), Future Roadmap, and Closing.
 - **Transparent Simulation:** Clearly distinguishes UI prototype features, simulated sample-repository execution data, and planned backend/scanner integrations. No external API credentials required.
 
