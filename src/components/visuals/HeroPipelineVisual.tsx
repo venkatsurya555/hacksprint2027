@@ -88,7 +88,11 @@ export function HeroPipelineVisual() {
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Top window bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-pure/10 bg-midnight px-4 py-3 sm:px-6">
+      <div className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden border-b border-pure/10 bg-midnight px-4 py-3 sm:px-6">
+        <span
+          className="animate-scan-sweep pointer-events-none absolute right-0 bottom-0 left-0 h-px w-1/3 bg-gold/80"
+          aria-hidden="true"
+        />
         <div className="flex items-center gap-3">
           <span className="inline-block h-2 w-2 bg-gold" />
           <span className="font-mono-tech text-[10px] tracking-[0.2em] text-pure uppercase">
@@ -165,7 +169,7 @@ export function HeroPipelineVisual() {
                 y1="4"
                 x2="600"
                 y2="4"
-                stroke="#F5F3EF"
+                stroke="#FDFBD4"
                 strokeOpacity="0.14"
                 strokeWidth="1.5"
               />
@@ -174,7 +178,7 @@ export function HeroPipelineVisual() {
                 y1="4"
                 x2="600"
                 y2="4"
-                stroke="#FFC900"
+                stroke="#FF4D00"
                 strokeWidth="2"
                 strokeDasharray="10 18"
                 className="animate-signal-flow"
@@ -188,9 +192,11 @@ export function HeroPipelineVisual() {
                 const isCompleted = idx < activeIdx;
 
                 return (
-                  <button
+                  <motion.button
                     key={node.id}
                     type="button"
+                    whileHover={{ y: -2 }}
+                    transition={{ duration: 0.18, ease: "easeOut" }}
                     onClick={() => setActiveIdx(idx)}
                     onFocus={() => setIsPaused(true)}
                     className={`group relative flex cursor-pointer flex-col border p-3.5 text-left transition-all duration-200 ${
@@ -238,7 +244,7 @@ export function HeroPipelineVisual() {
                         transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                       />
                     )}
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>

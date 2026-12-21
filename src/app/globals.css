@@ -2,16 +2,16 @@
 @import "@xyflow/react/dist/style.css";
 
 @theme {
-  /* Strict 3-color brand palette */
-  --color-midnight: #08090b;
-  --color-surface-1: #0d0f13;
-  --color-surface-2: #12151b;
-  --color-surface-3: #171b22;
-  --color-pure: #f5f3ef;
-  --color-muted: #b3afa6;
-  --color-subtle: #7f7c74;
-  --color-dim: #54524c;
-  --color-gold: #ffc900;
+  /* Strict 3-color brand palette: Ink #050505, Cream #FDFBD4, Red Orange #FF4D00 */
+  --color-midnight: #050505;
+  --color-surface-1: #0b0b0a;
+  --color-surface-2: #121210;
+  --color-surface-3: #191916;
+  --color-pure: #fdfbd4;
+  --color-muted: #c4c1a3;
+  --color-subtle: #8e8c76;
+  --color-dim: #5f5d4e;
+  --color-gold: #ff4d00;
 
   --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
   --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
@@ -20,15 +20,15 @@
 
 :root {
   color-scheme: dark;
-  --bg-midnight: #08090b;
-  --bg-surface-1: #0d0f13;
-  --bg-surface-2: #12151b;
-  --fg-pure: #f5f3ef;
-  --fg-muted: #b3afa6;
-  --fg-subtle: #7f7c74;
-  --accent-gold: #ffc900;
-  --border-hairline: rgba(245, 243, 239, 0.1);
-  --border-strong: rgba(245, 243, 239, 0.22);
+  --bg-midnight: #050505;
+  --bg-surface-1: #0b0b0a;
+  --bg-surface-2: #121210;
+  --fg-pure: #fdfbd4;
+  --fg-muted: #c4c1a3;
+  --fg-subtle: #8e8c76;
+  --accent-gold: #ff4d00;
+  --border-hairline: rgba(253, 251, 212, 0.1);
+  --border-strong: rgba(253, 251, 212, 0.22);
 }
 
 html {
@@ -48,8 +48,8 @@ body {
 }
 
 ::selection {
-  background-color: #ffc900;
-  color: #08090b;
+  background-color: #ff4d00;
+  color: #050505;
 }
 
 /* Custom precision architectural scrollbar */
@@ -59,71 +59,71 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #08090b;
+  background: #050505;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(245, 243, 239, 0.18);
+  background: rgba(253, 251, 212, 0.18);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ffc900;
+  background: #ff4d00;
 }
 
 /* Subtle engineering grid background (strictly monochrome hairline) */
 .bg-engineering-grid {
   background-image:
-    linear-gradient(to right, rgba(245, 243, 239, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 243, 239, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(253, 251, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(253, 251, 212, 0.04) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 .bg-engineering-dots {
-  background-image: radial-gradient(rgba(245, 243, 239, 0.1) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(253, 251, 212, 0.1) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Subtle diagonal stripe pattern using only gold + midnight */
+/* Subtle diagonal stripe pattern using only red orange + ink */
 .bg-risk-hatch {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(255, 201, 0, 0.08),
-    rgba(255, 201, 0, 0.08) 6px,
+    rgba(255, 77, 0, 0.08),
+    rgba(255, 77, 0, 0.08) 6px,
     transparent 6px,
     transparent 12px
   );
 }
 
-/* Focus rings strictly golden yellow */
+/* Focus rings strictly red orange */
 :focus-visible {
-  outline: 1.5px solid #ffc900;
+  outline: 1.5px solid #ff4d00;
   outline-offset: 2px;
 }
 
 /* React Flow strict brand overrides */
 .react-flow {
-  background-color: #08090b !important;
-  --xy-background-color: #08090b;
-  --xy-edge-stroke: rgba(245, 243, 239, 0.2);
-  --xy-edge-stroke-selected: #ffc900;
-  --xy-controls-button-background-color: #0d0f13;
-  --xy-controls-button-background-color-hover: #171b22;
-  --xy-controls-button-color: #f5f3ef;
-  --xy-controls-button-border-color: rgba(245, 243, 239, 0.14);
-  --xy-attribution-background-color: rgba(8, 9, 11, 0.7);
+  background-color: #050505 !important;
+  --xy-background-color: #050505;
+  --xy-edge-stroke: rgba(253, 251, 212, 0.2);
+  --xy-edge-stroke-selected: #ff4d00;
+  --xy-controls-button-background-color: #0b0b0a;
+  --xy-controls-button-background-color-hover: #191916;
+  --xy-controls-button-color: #fdfbd4;
+  --xy-controls-button-border-color: rgba(253, 251, 212, 0.14);
+  --xy-attribution-background-color: rgba(5, 5, 5, 0.7);
 }
 
 .react-flow__controls {
   box-shadow: none !important;
-  border: 1px solid rgba(245, 243, 239, 0.14);
+  border: 1px solid rgba(253, 251, 212, 0.14);
 }
 
 .react-flow__controls-button svg {
-  fill: #f5f3ef !important;
+  fill: #fdfbd4 !important;
 }
 
 .react-flow__controls-button:hover svg {
-  fill: #ffc900 !important;
+  fill: #ff4d00 !important;
 }
 
 .react-flow__edge-path {
@@ -144,11 +144,57 @@ body {
   animation: signalFlow 1.4s linear infinite;
 }
 
+/* Subtle slow orbital ring rotation */
+@keyframes slowSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  transform-origin: 230px 230px;
+  animation: slowSpin 42s linear infinite;
+}
+
+/* Gentle breathing glow for hero & closing backdrops */
+@keyframes ambientPulse {
+  0%, 100% {
+    opacity: 0.78;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-ambient-pulse {
+  animation: ambientPulse 6s ease-in-out infinite;
+}
+
+/* Crisp thin scanline sweep across pipeline header */
+@keyframes scanSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-signal-flow {
+  .animate-signal-flow,
+  .animate-slow-spin,
+  .animate-ambient-pulse,
+  .animate-scan-sweep {
     animation: none;
   }
   *,

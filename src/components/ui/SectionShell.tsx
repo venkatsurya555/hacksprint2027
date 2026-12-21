@@ -36,10 +36,10 @@ export function SectionShell({
     >
       <div className="mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="mb-12 flex flex-col gap-6 md:mb-16 lg:flex-row lg:items-end lg:justify-between"
         >
           <div className="max-w-4xl">
@@ -62,7 +62,14 @@ export function SectionShell({
           {rightHeaderSlot && <div className="shrink-0">{rightHeaderSlot}</div>}
         </motion.div>
 
-        {children}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {children}
+        </motion.div>
       </div>
     </section>
   );

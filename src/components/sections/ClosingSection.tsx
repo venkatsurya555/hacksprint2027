@@ -33,10 +33,10 @@ export function ClosingSection() {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-0"
+        className="animate-ambient-pulse pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 65% 50% at 50% 60%, rgba(255,201,0,0.065), transparent 72%)",
+            "radial-gradient(ellipse 65% 50% at 50% 60%, rgba(255,77,0,0.1), transparent 72%)",
         }}
         aria-hidden="true"
       />

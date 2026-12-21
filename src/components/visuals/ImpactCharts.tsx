@@ -76,21 +76,21 @@ export function ImpactCharts() {
               data={TEST_SCOPE_DATA}
               margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
             >
-              <CartesianGrid stroke="rgba(245,243,239,0.08)" vertical={false} />
+              <CartesianGrid stroke="rgba(253,251,212,0.08)" vertical={false} />
               <XAxis
                 dataKey="scenario"
-                tick={{ fill: "#B3AFA6", fontSize: 10, fontFamily: "var(--font-jetbrains-mono)" }}
-                axisLine={{ stroke: "rgba(245,243,239,0.16)" }}
+                tick={{ fill: "#C4C1A3", fontSize: 10, fontFamily: "var(--font-jetbrains-mono)" }}
+                axisLine={{ stroke: "rgba(253,251,212,0.16)" }}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fill: "#7F7C74", fontSize: 10, fontFamily: "var(--font-jetbrains-mono)" }}
+                tick={{ fill: "#8E8C76", fontSize: 10, fontFamily: "var(--font-jetbrains-mono)" }}
                 axisLine={false}
                 tickLine={false}
               />
-              <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(245,243,239,0.04)" }} />
-              <Bar dataKey="fullSuite" name="Full Suite Tests" fill="rgba(245,243,239,0.18)" />
-              <Bar dataKey="adaptive" name="Adaptive Subset" fill="#FFC900" />
+              <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(253,251,212,0.04)" }} />
+              <Bar dataKey="fullSuite" name="Full Suite Tests" fill="rgba(253,251,212,0.18)" />
+              <Bar dataKey="adaptive" name="Adaptive Subset" fill="#FF4D00" />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -127,25 +127,25 @@ export function ImpactCharts() {
               data={SIGNAL_COVERAGE_DATA}
               margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
             >
-              <CartesianGrid stroke="rgba(245,243,239,0.08)" vertical={false} />
+              <CartesianGrid stroke="rgba(253,251,212,0.08)" vertical={false} />
               <XAxis
                 dataKey="signal"
-                tick={{ fill: "#B3AFA6", fontSize: 10, fontFamily: "var(--font-jetbrains-mono)" }}
-                axisLine={{ stroke: "rgba(245,243,239,0.16)" }}
+                tick={{ fill: "#C4C1A3", fontSize: 10, fontFamily: "var(--font-jetbrains-mono)" }}
+                axisLine={{ stroke: "rgba(253,251,212,0.16)" }}
                 tickLine={false}
               />
               <YAxis
                 domain={[0, 100]}
-                tick={{ fill: "#7F7C74", fontSize: 10, fontFamily: "var(--font-jetbrains-mono)" }}
+                tick={{ fill: "#8E8C76", fontSize: 10, fontFamily: "var(--font-jetbrains-mono)" }}
                 axisLine={false}
                 tickLine={false}
               />
-              <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(245,243,239,0.04)" }} />
+              <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(253,251,212,0.04)" }} />
               <Bar dataKey="coverage" name="Illustrative Signal Index">
                 {SIGNAL_COVERAGE_DATA.map((entry, idx) => (
                   <Cell
                     key={entry.signal}
-                    fill={idx >= 3 ? "#FFC900" : idx === 2 ? "#F5F3EF" : "rgba(245,243,239,0.28)"}
+                    fill={idx >= 3 ? "#FF4D00" : idx === 2 ? "#FDFBD4" : "rgba(253,251,212,0.28)"}
                   />
                 ))}
               </Bar>

@@ -56,12 +56,13 @@ export function SolutionSection() {
                 cx="230"
                 cy="230"
                 r="172"
-                stroke="#F5F3EF"
-                strokeOpacity="0.1"
+                stroke="#FDFBD4"
+                strokeOpacity="0.12"
                 strokeDasharray="4 6"
+                className="animate-slow-spin"
               />
-              <circle cx="230" cy="230" r="118" stroke="#FFC900" strokeOpacity="0.24" />
-              <circle cx="230" cy="230" r="76" stroke="#F5F3EF" strokeOpacity="0.16" />
+              <circle cx="230" cy="230" r="118" stroke="#FF4D00" strokeOpacity="0.32" className="animate-ambient-pulse" />
+              <circle cx="230" cy="230" r="76" stroke="#FDFBD4" strokeOpacity="0.18" />
               {[0, 1, 2, 3, 4].map((idx) => {
                 const angle = (-90 + idx * 72) * (Math.PI / 180);
                 const x2 = 230 + Math.cos(angle) * 165;
@@ -74,7 +75,7 @@ export function SolutionSection() {
                     y1="230"
                     x2={x2}
                     y2={y2}
-                    stroke={isActive ? "#FFC900" : "#F5F3EF"}
+                    stroke={isActive ? "#FF4D00" : "#FDFBD4"}
                     strokeOpacity={isActive ? 0.95 : 0.14}
                     strokeWidth={isActive ? 2 : 1}
                     strokeDasharray={isActive ? "6 6" : undefined}
@@ -85,7 +86,7 @@ export function SolutionSection() {
             </svg>
 
             {/* Center Verification Hub */}
-            <div className="relative z-10 flex h-32 w-32 flex-col items-center justify-center border border-gold bg-midnight text-center shadow-[0_0_0_8px_rgba(8,9,11,0.9)]">
+            <div className="relative z-10 flex h-32 w-32 flex-col items-center justify-center border border-gold bg-midnight text-center shadow-[0_0_0_8px_rgba(5,5,5,0.9)]">
               <BrandLogo size={26} />
               <span className="mt-2 font-mono-tech text-[9px] tracking-[0.18em] text-gold uppercase">
                 Verification
